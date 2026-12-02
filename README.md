@@ -1,0 +1,18 @@
+# Repair Parts Quantity Prediction (Hotai Motor / Toyota Taiwan)
+
+Project page: https://wesleyseawatch2.github.io/hotai-parts-prediction/
+
+Industry machine learning project, Sep 2024 – Jun 2025. Role: project member.
+
+## Summary
+
+- **Automated ETL** over years of dealership repair history and work orders (SQL + Python): type unification, date parsing, missing-value handling, and features such as vehicle age at service and time-of-day bucket.
+- **Chinese text processing** of free-text repair notes: jieba segmentation, a domain stopword list, TF-IDF.
+- **Parts taxonomy**: thousands of part names grouped into 18 vehicle systems with keyword dictionaries plus TF-IDF cosine similarity.
+- **RAG**: a vector index of past repair descriptions enriches unstructured notes, improving data quality and model accuracy by about 20%.
+- **XGBoost** regressor predicts the number of parts a repair needs, with MAE under 1.5 parts.
+- **Work-order automation**: an end-to-end SQL + Python flow drafts work orders, cutting generation time by 30%.
+
+## Data
+
+The repair records belong to Hotai Motor and are confidential. This repository holds only the project page; it contains no raw data, data-derived statistics or proprietary code.
