@@ -23,7 +23,7 @@ nav ul a{text-decoration:none;color:var(--muted)}
 nav ul a:hover{color:var(--ink)}
 header.hero{padding:84px 0 56px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fafbfc 0%,#fff 100%)}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 16px;max-width:820px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 16px;max-width:820px}
 .lede{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 28px}
 .meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:600}
@@ -67,11 +67,19 @@ h3{font-size:18px;margin:0 0 6px}
 @media (max-width:820px){.stack .row{grid-template-columns:1fr;gap:6px}}
 .stack .row b{font-weight:650}
 .note{font-size:14px;color:var(--muted);background:var(--soft);border-left:3px solid var(--navy);padding:14px 16px;border-radius:0 10px 10px 0}
-.media{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.media{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start}
 @media (max-width:820px){.media{grid-template-columns:1fr}}
 figure{margin:0}
 figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
 figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero-photo img{box-shadow:0 12px 32px rgba(22,32,44,.12)}
+.partner{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.partner span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.partner img{height:44px;width:auto}
+.collab-logo{height:56px;width:auto;margin:4px 0 16px}
+.media{grid-template-columns:1.35fr 1fr;align-items:center}
 footer{padding:36px 0 56px;color:var(--muted);font-size:14px}
 code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px}
 </style>
@@ -83,17 +91,18 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
     <a class="brand" href="#top">Parts Quantity Prediction</a>
     <ul>
       <li><a href="#results">Results</a></li>
+      <li><a href="#collab">Collaboration</a></li>
       <li><a href="#pipeline">Pipeline</a></li>
       <li><a href="#details">Methods</a></li>
       <li><a href="#role">My role</a></li>
       <li><a href="#stack">Tech stack</a></li>
-      <li><a href="#collab">Collaboration</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
     <span class="eyebrow">Industry–academia collaboration · Hotai Motor × NTPU GDGC</span>
     <h1>Predicting how many parts a repair will need, from decades of service records</h1>
     <p class="lede">An end-to-end machine learning project on real dealership repair data: an automated ETL pipeline, Chinese-language text processing and retrieval-augmented generation (RAG) to make free-text repair notes usable, and an XGBoost model that forecasts part quantities to help generate work orders automatically.</p>
@@ -103,6 +112,15 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
       <span><b>Program</b> · Hotai Motor AI Model Development Collaboration</span>
       <span><b>Author</b> · Wei-Chen Huang</span>
     </div>
+      <div class="partner">
+        <span>In collaboration with</span>
+        <img src="assets/hotai-logo.png" alt="Hotai Motor logo">
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/team.jpg" alt="Project team at Hotai Motor">
+      <figcaption>The project team at Hotai Motor.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -127,6 +145,23 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
         <div class="num">−30%</div>
         <div class="lbl">Work-order generation time</div>
         <p>An automated SQL + Python flow drafts repair work orders, cutting the time needed to produce them by 30%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collab">
+  <div class="wrap">
+    <h2>Collaboration</h2>
+    <div class="media">
+      <figure>
+        <img src="assets/certificate.jpg" alt="Hotai Motor Industry–Academia Collaboration Certificate awarded to Wei-Chen Huang">
+        <figcaption>Collaboration certificate from Hotai Motor, confirming completion of the Hotai Motor AI Model Development program with NTPU GDGC (Oct 2024 – May 2025).</figcaption>
+      </figure>
+      <div>
+        <img class="collab-logo" src="assets/hotai-logo.png" alt="Hotai Motor logo">
+        <p>The project ran as an industry–academia program between <b>Hotai Motor</b>, Toyota's distributor in Taiwan, and the <b>National Taipei University GDGC</b> (Google Developer Groups on Campus), from October 2024 to May 2025.</p>
+        <p style="color:var(--muted)">Our team worked on Hotai's dealership repair records to build the parts-quantity model and the work-order automation described below.</p>
       </div>
     </div>
   </div>
@@ -260,23 +295,6 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
       <div class="row"><b>NLP &amp; retrieval</b><div class="chips"><span class="chip">jieba</span><span class="chip">TF-IDF</span><span class="chip">cosine similarity</span><span class="chip">vector index</span><span class="chip">RAG</span></div></div>
       <div class="row"><b>Modeling</b><div class="chips"><span class="chip">XGBoost</span><span class="chip">scikit-learn</span><span class="chip">GridSearchCV</span></div></div>
       <div class="row"><b>Visualization</b><div class="chips"><span class="chip">Matplotlib</span><span class="chip">seaborn</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="collab">
-  <div class="wrap">
-    <h2>Collaboration</h2>
-    <p class="sub">The project ran as an industry–academia program between Hotai Motor and the National Taipei University GDGC from October 2024 to May 2025.</p>
-    <div class="media">
-      <figure>
-        <img src="assets/certificate.jpg" alt="Hotai Motor Industry–Academia Collaboration Certificate awarded to Wei-Chen Huang">
-        <figcaption>Collaboration certificate from Hotai Motor, confirming completion of the Hotai Motor AI Model Development program with NTPU GDGC (Oct 2024 – May 2025).</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/team.jpg" alt="Project team at Hotai Motor">
-        <figcaption>The project team at Hotai Motor.</figcaption>
-      </figure>
     </div>
   </div>
 </section>
