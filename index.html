@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repair Parts Quantity Prediction · Hotai Motor (Toyota) ML Project</title>
-<meta name="description" content="Industry project with Hotai Motor (Toyota Taiwan): ETL, NLP and RAG over repair records, and an XGBoost model that predicts the quantity of parts needed for a repair.">
+<title>Toyota Vehicle Repair Parts Prediction Project · Wei-Chen Huang</title>
+<meta name="description" content="Industry project with Hotai Motor (Toyota Taiwan): ETL, NLP and RAG over repair records, and a system that predicts the types and quantities of parts needed for vehicle repairs.">
 <style>
 :root{
   --ink:#16202c; --muted:#5b6776; --line:#e3e7ec; --bg:#ffffff; --soft:#f5f7f9;
@@ -88,7 +88,7 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Parts Quantity Prediction</a>
+    <a class="brand" href="#top">Toyota Repair Parts Prediction</a>
     <ul>
       <li><a href="#results">Results</a></li>
       <li><a href="#collab">Collaboration</a></li>
@@ -104,8 +104,8 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
   <div class="wrap hero-grid">
     <div class="hero-text">
     <span class="eyebrow">Industry–academia collaboration · Hotai Motor × NTPU GDGC</span>
-    <h1>Predicting how many parts a repair will need, from decades of service records</h1>
-    <p class="lede">An end-to-end machine learning project on real dealership repair data: an automated ETL pipeline, Chinese-language text processing and retrieval-augmented generation (RAG) to make free-text repair notes usable, and an XGBoost model that forecasts part quantities to help generate work orders automatically.</p>
+    <h1>Toyota Vehicle Repair Parts Prediction Project</h1>
+    <p class="lede">Developing a system that predicts the <b>types and quantities of parts</b> needed for vehicle repairs, built on decades of Toyota dealership service records: an automated ETL pipeline, Chinese-language text processing and retrieval-augmented generation (RAG) to make free-text repair notes usable, and XGBoost models whose predictions feed automatic work-order generation.</p>
     <div class="meta">
       <span><b>Role</b> · Project Member</span>
       <span><b>Period</b> · Oct 2024 – May 2025</span>
@@ -161,7 +161,7 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
       <div>
         <img class="collab-logo" src="assets/hotai-logo.png" alt="Hotai Motor logo">
         <p>The project ran as an industry–academia program between <b>Hotai Motor</b>, Toyota's distributor in Taiwan, and the <b>National Taipei University GDGC</b> (Google Developer Groups on Campus), from October 2024 to May 2025.</p>
-        <p style="color:var(--muted)">Our team worked on Hotai's dealership repair records to build the parts-quantity model and the work-order automation described below.</p>
+        <p style="color:var(--muted)">Our team worked on Hotai's dealership repair records to build the parts prediction system and the work-order automation described below.</p>
       </div>
     </div>
   </div>
@@ -178,7 +178,7 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
       </div>
       <div class="card">
         <h3>What we built</h3>
-        <p style="margin:0;color:var(--muted)">A reproducible pipeline that extracts and cleans the history, standardizes vehicles and parts, enriches each work order with retrieved context from similar past repairs, and trains a gradient-boosted model to predict the part quantity, which then feeds automatic work-order drafting.</p>
+        <p style="margin:0;color:var(--muted)">A reproducible pipeline that extracts and cleans the history, standardizes vehicles and parts, enriches each work order with retrieved context from similar past repairs, and trains gradient-boosted models to predict which parts a repair needs and how many of each, which then feeds automatic work-order drafting.</p>
       </div>
     </div>
   </div>
@@ -193,7 +193,7 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
       <div class="step"><div class="n">02</div><div class="t">Clean</div><div class="d">Types, dates, missing values, car age</div></div>
       <div class="step"><div class="n">03</div><div class="t">Text NLP</div><div class="d">jieba segmentation, stopwords, TF-IDF</div></div>
       <div class="step"><div class="n">04</div><div class="t">RAG enrich</div><div class="d">Vector index over past repair notes</div></div>
-      <div class="step"><div class="n">05</div><div class="t">XGBoost</div><div class="d">Predict part quantity per job</div></div>
+      <div class="step"><div class="n">05</div><div class="t">XGBoost</div><div class="d">Predict part types &amp; quantities per job</div></div>
       <div class="step"><div class="n">06</div><div class="t">Work order</div><div class="d">Auto-draft for the service advisor</div></div>
     </div>
   </div>
@@ -255,11 +255,11 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
     </div>
 
     <div class="detail">
-      <div class="k">Quantity model<small>XGBoost · scikit-learn</small></div>
+      <div class="k">Parts prediction model<small>XGBoost · scikit-learn</small></div>
       <ul>
         <li>scikit-learn pipeline with a <code>ColumnTransformer</code>: label-encoded and scaled structured features alongside TF-IDF text features.</li>
         <li>XGBoost regressor tuned with <code>GridSearchCV</code> on a train/test split, evaluated with MAE, RMSE and R².</li>
-        <li>Final model predicts part quantity with MAE under 1.5 parts.</li>
+        <li>Predicts the part types a repair needs (using the 18-system parts taxonomy) and the quantity of each; the quantity prediction reaches MAE under 1.5 parts.</li>
       </ul>
     </div>
 
@@ -280,7 +280,7 @@ code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:
     <div class="grid g3">
       <div class="card"><h3>Data engineering</h3><p style="margin:0;color:var(--muted)">Built the ETL and cleaning notebooks: type auditing, date handling, missing-value treatment and feature engineering.</p></div>
       <div class="card"><h3>NLP &amp; taxonomy</h3><p style="margin:0;color:var(--muted)">Wrote the jieba segmentation and stopword cleaning, the vehicle and powertrain classification, and the TF-IDF parts taxonomy.</p></div>
-      <div class="card"><h3>Modeling &amp; automation</h3><p style="margin:0;color:var(--muted)">Developed the XGBoost quantity model and the SQL + Python flow behind automatic work-order generation.</p></div>
+      <div class="card"><h3>Modeling &amp; automation</h3><p style="margin:0;color:var(--muted)">Developed the XGBoost parts prediction model (part types and quantities) and the SQL + Python flow behind automatic work-order generation.</p></div>
     </div>
   </div>
 </section>

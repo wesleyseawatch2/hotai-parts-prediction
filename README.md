@@ -1,4 +1,6 @@
-# Repair Parts Quantity Prediction (Hotai Motor / Toyota Taiwan)
+# Toyota Vehicle Repair Parts Prediction Project
+
+Developing a system that predicts the types and quantities of parts needed for vehicle repairs (Hotai Motor / Toyota Taiwan).
 
 Project page: https://wesleyseawatch2.github.io/hotai-parts-prediction/
 
@@ -10,7 +12,7 @@ Industry–academia collaboration between Hotai Motor and the National Taipei Un
 - **Chinese text processing** of free-text repair notes: jieba segmentation, a domain stopword list, TF-IDF.
 - **Parts taxonomy**: thousands of part names grouped into 18 vehicle systems with keyword dictionaries plus TF-IDF cosine similarity.
 - **RAG**: a vector index of past repair descriptions enriches unstructured notes, improving data quality and model accuracy by about 20%.
-- **XGBoost** regressor predicts the number of parts a repair needs, with MAE under 1.5 parts.
+- **XGBoost** models predict which part types a repair needs and how many of each; quantity MAE under 1.5 parts.
 - **Work-order automation**: an end-to-end SQL + Python flow drafts work orders, cutting generation time by 30%.
 
 ## Data
