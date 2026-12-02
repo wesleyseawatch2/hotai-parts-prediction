@@ -2,7 +2,7 @@
 
 Project page: https://wesleyseawatch2.github.io/hotai-parts-prediction/
 
-Industry machine learning project, Sep 2024 – Jun 2025. Role: project member.
+Industry–academia collaboration between Hotai Motor and the National Taipei University GDGC (Hotai Motor AI Model Development program), Oct 2024 – May 2025. Role: project member.
 
 ## Summary
 
